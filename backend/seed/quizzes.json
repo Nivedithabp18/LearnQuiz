@@ -1,0 +1,234 @@
+[
+  {
+    "courseSlug": "mongodb-fundamentals",
+    "title": "MongoDB Fundamentals Quiz",
+    "duration": 5,
+    "passMark": 50,
+    "questions": [
+      {
+        "questionText": "In MongoDB, what is a group of related documents called?",
+        "options": [
+          "Table",
+          "Collection",
+          "Schema",
+          "Row"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "questionText": "Which format does MongoDB use to store documents internally?",
+        "options": [
+          "XML",
+          "CSV",
+          "BSON",
+          "YAML"
+        ],
+        "correctAnswer": 2
+      },
+      {
+        "questionText": "Which method adds a single document to a collection?",
+        "options": [
+          "insertOne()",
+          "addOne()",
+          "pushOne()",
+          "createOne()"
+        ],
+        "correctAnswer": 0
+      },
+      {
+        "questionText": "Which operator matches values greater than a given number?",
+        "options": [
+          "$lt",
+          "$eq",
+          "$in",
+          "$gt"
+        ],
+        "correctAnswer": 3
+      },
+      {
+        "questionText": "What is the main purpose of an index?",
+        "options": [
+          "Encrypt data",
+          "Speed up queries",
+          "Back up a collection",
+          "Validate field types"
+        ],
+        "correctAnswer": 1
+      }
+    ]
+  },
+  {
+    "courseSlug": "javascript-essentials",
+    "title": "JavaScript Essentials Quiz",
+    "duration": 5,
+    "passMark": 50,
+    "questions": [
+      {
+        "questionText": "Which keyword declares a variable that can be reassigned?",
+        "options": [
+          "const",
+          "let",
+          "static",
+          "fixed"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "questionText": "What does typeof \"hello\" return?",
+        "options": [
+          "\"string\"",
+          "\"text\"",
+          "\"char\"",
+          "\"object\""
+        ],
+        "correctAnswer": 0
+      },
+      {
+        "questionText": "Which array method returns a new array with only the items that pass a test?",
+        "options": [
+          "map",
+          "forEach",
+          "filter",
+          "reduce"
+        ],
+        "correctAnswer": 2
+      },
+      {
+        "questionText": "What does the === operator do?",
+        "options": [
+          "Assigns a value",
+          "Compares values only",
+          "Compares types only",
+          "Compares both value and type"
+        ],
+        "correctAnswer": 3
+      },
+      {
+        "questionText": "Which method selects an element by its id?",
+        "options": [
+          "document.queryId()",
+          "document.getElementById()",
+          "document.selectId()",
+          "document.byId()"
+        ],
+        "correctAnswer": 1
+      }
+    ]
+  },
+  {
+    "courseSlug": "python-programming",
+    "title": "Python Programming Quiz",
+    "duration": 5,
+    "passMark": 50,
+    "questions": [
+      {
+        "questionText": "Which function shows output on the screen?",
+        "options": [
+          "echo()",
+          "print()",
+          "show()",
+          "write()"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "questionText": "Which of these is a Python list?",
+        "options": [
+          "(1, 2, 3)",
+          "{1, 2, 3}",
+          "[1, 2, 3]",
+          "<1, 2, 3>"
+        ],
+        "correctAnswer": 2
+      },
+      {
+        "questionText": "Which keyword defines a function?",
+        "options": [
+          "function",
+          "func",
+          "define",
+          "def"
+        ],
+        "correctAnswer": 3
+      },
+      {
+        "questionText": "What does len([4, 8, 15]) return?",
+        "options": [
+          "3",
+          "4",
+          "8",
+          "15"
+        ],
+        "correctAnswer": 0
+      },
+      {
+        "questionText": "Which structure stores key-value pairs?",
+        "options": [
+          "List",
+          "Tuple",
+          "Dictionary",
+          "Range"
+        ],
+        "correctAnswer": 2
+      }
+    ]
+  },
+  {
+    "courseSlug": "data-structures",
+    "title": "Data Structures Quiz",
+    "duration": 5,
+    "passMark": 50,
+    "questions": [
+      {
+        "questionText": "What is the time complexity of reading an array item by index?",
+        "options": [
+          "O(1)",
+          "O(n)",
+          "O(log n)",
+          "O(n squared)"
+        ],
+        "correctAnswer": 0
+      },
+      {
+        "questionText": "Which structure follows last in, first out (LIFO)?",
+        "options": [
+          "Queue",
+          "Stack",
+          "Linked list",
+          "Hash table"
+        ],
+        "correctAnswer": 1
+      },
+      {
+        "questionText": "Which structure follows first in, first out (FIFO)?",
+        "options": [
+          "Stack",
+          "Tree",
+          "Queue",
+          "Array"
+        ],
+        "correctAnswer": 2
+      },
+      {
+        "questionText": "What does a hash table use to decide where to store a key?",
+        "options": [
+          "Alphabetical order",
+          "A sorted array",
+          "A linked list",
+          "A hash function"
+        ],
+        "correctAnswer": 3
+      },
+      {
+        "questionText": "In a binary tree, how many children can a node have at most?",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "correctAnswer": 1
+      }
+    ]
+  }
+]

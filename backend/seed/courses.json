@@ -1,0 +1,322 @@
+[
+  {
+    "slug": "mongodb-fundamentals",
+    "title": "MongoDB Fundamentals",
+    "description": "Learn how document databases work and how to store, query, and update data with MongoDB.",
+    "category": "Databases",
+    "difficulty": "Beginner",
+    "instructor": "Dr. Maya Patel",
+    "chapters": [
+      {
+        "title": "What is MongoDB?",
+        "summary": "Meet document databases and see how they differ from tables.",
+        "body": [
+          "MongoDB is a document database. Instead of rows in tables, it stores data as flexible JSON-like documents that are grouped into collections.",
+          "Because documents look like the objects in your application code, you spend less time translating between your data and your database. You can also change the shape of your data as your app grows."
+        ],
+        "points": [
+          "Documents are stored in BSON, a binary form of JSON",
+          "A collection is a group of related documents",
+          "Documents in one collection can have different fields"
+        ],
+        "code": "{\n  \"name\": \"Ava\",\n  \"role\": \"student\",\n  \"courses\": [\"MongoDB\", \"JavaScript\"]\n}"
+      },
+      {
+        "title": "Documents and Collections",
+        "summary": "Learn how data is structured and identified.",
+        "body": [
+          "Every document has a unique _id field. MongoDB adds one for you if you do not provide it, so each document can be found again later.",
+          "Fields can hold strings, numbers, dates, arrays, and even other documents. Nesting related data inside one document is a common way to avoid extra lookups."
+        ],
+        "points": [
+          "_id is the unique identifier of a document",
+          "Arrays and nested documents keep related data together",
+          "Databases hold collections, and collections hold documents"
+        ],
+        "code": "{\n  _id: ObjectId(\"...\"),\n  title: \"Intro to MongoDB\",\n  author: { name: \"Dr. Patel\" },\n  tags: [\"database\", \"nosql\"]\n}"
+      },
+      {
+        "title": "CRUD Operations",
+        "summary": "Create, read, update, and delete documents.",
+        "body": [
+          "CRUD stands for create, read, update, and delete. These four operations cover most of what an application does with its data.",
+          "Use insertOne to add a document, find to read documents, updateOne with $set to change fields, and deleteOne to remove a document."
+        ],
+        "points": [
+          "insertOne adds a single document",
+          "find reads documents that match a filter",
+          "updateOne changes fields, and deleteOne removes a document"
+        ],
+        "code": "db.students.insertOne({ name: \"Ava\", level: 1 })\ndb.students.find({ name: \"Ava\" })\ndb.students.updateOne({ name: \"Ava\" }, { $set: { level: 2 } })\ndb.students.deleteOne({ name: \"Ava\" })"
+      },
+      {
+        "title": "Querying and Filtering",
+        "summary": "Find exactly the documents you need.",
+        "body": [
+          "Query filters describe which documents to return. Operators such as $gt, $lt, and $in let you compare values and match lists.",
+          "You can also shape the output. Projection chooses which fields to return, while sort and limit control order and size."
+        ],
+        "points": [
+          "$gt and $lt compare numbers and dates",
+          "Projection returns only the fields you ask for",
+          "sort and limit control order and result size"
+        ],
+        "code": "db.students\n  .find({ level: { $gt: 1 } }, { name: 1, level: 1 })\n  .sort({ level: -1 })\n  .limit(5)"
+      },
+      {
+        "title": "Indexes and Aggregation",
+        "summary": "Speed up queries and summarize data.",
+        "body": [
+          "An index is a lookup structure that lets MongoDB find documents without scanning the whole collection. Add indexes to fields you search or sort by often.",
+          "The aggregation pipeline processes documents in stages, such as $match to filter and $group to summarize. It is the tool for reports and totals."
+        ],
+        "points": [
+          "Indexes speed up reads but add a little cost to writes",
+          "Aggregation runs documents through a series of stages",
+          "$match filters and $group summarizes"
+        ],
+        "code": "db.students.createIndex({ email: 1 })\n\ndb.attempts.aggregate([\n  { $match: { passed: true } },\n  { $group: { _id: \"$courseId\", total: { $sum: 1 } } }\n])"
+      }
+    ]
+  },
+  {
+    "slug": "javascript-essentials",
+    "title": "JavaScript Essentials",
+    "description": "Build a solid base in JavaScript: variables, functions, arrays, objects, and working with the page.",
+    "category": "Web Development",
+    "difficulty": "Beginner",
+    "instructor": "James Carter",
+    "chapters": [
+      {
+        "title": "Variables and Data Types",
+        "summary": "Store values and understand the basic types.",
+        "body": [
+          "Variables store values you want to use later. Use let for values that change and const for values that should not be reassigned.",
+          "JavaScript has primitive types such as string, number, and boolean. The typeof operator tells you which type a value has."
+        ],
+        "points": [
+          "Prefer const, and use let when a value must change",
+          "Common types: string, number, boolean, null, undefined",
+          "typeof returns the type of a value as a string"
+        ],
+        "code": "const course = \"JavaScript\";\nlet chapter = 1;\nchapter = chapter + 1;\n\nconsole.log(typeof course); // \"string\""
+      },
+      {
+        "title": "Control Flow",
+        "summary": "Make decisions and repeat work with conditions and loops.",
+        "body": [
+          "Control flow decides which code runs. Use if and else to branch, and loops such as for and while to repeat work.",
+          "Comparisons produce true or false. Use === to compare both value and type, which avoids surprising results from type conversion."
+        ],
+        "points": [
+          "if / else chooses between paths",
+          "for and while repeat code",
+          "=== compares value and type, so prefer it over =="
+        ],
+        "code": "for (let i = 1; i <= 3; i++) {\n  if (i === 2) {\n    console.log(\"Two!\");\n  } else {\n    console.log(i);\n  }\n}"
+      },
+      {
+        "title": "Functions",
+        "summary": "Write reusable blocks of code.",
+        "body": [
+          "A function is a reusable block of code. It takes inputs called parameters and can return a result.",
+          "Arrow functions give a shorter syntax and are common for small callbacks. Both styles are called the same way."
+        ],
+        "points": [
+          "Functions take parameters and return values",
+          "Arrow functions use the => syntax",
+          "Give functions clear names that describe what they do"
+        ],
+        "code": "function add(a, b) {\n  return a + b;\n}\n\nconst double = (n) => n * 2;\n\nconsole.log(add(2, 3)); // 5\nconsole.log(double(4)); // 8"
+      },
+      {
+        "title": "Arrays and Objects",
+        "summary": "Organize data and transform it with array methods.",
+        "body": [
+          "Arrays hold ordered lists of values, while objects hold named properties. Together they describe most data in an application.",
+          "Array methods such as map, filter, and reduce let you transform lists without writing manual loops. map returns a new array with changed items, and filter keeps only the items that pass a test."
+        ],
+        "points": [
+          "Arrays are ordered lists, objects are named properties",
+          "map transforms every item into a new array",
+          "filter keeps only the items that pass a test"
+        ],
+        "code": "const scores = [40, 75, 90];\nconst passed = scores.filter((s) => s >= 50);\nconst curved = scores.map((s) => s + 5);\n\nconst student = { name: \"Ava\", scores };"
+      },
+      {
+        "title": "Working with the DOM",
+        "summary": "Change a web page and respond to clicks.",
+        "body": [
+          "The DOM is the browser's live model of a web page. JavaScript can read it, change it, and react to user actions.",
+          "Select an element with document.getElementById or document.querySelector, then update its text or attach an event listener."
+        ],
+        "points": [
+          "The DOM represents the page as a tree of elements",
+          "getElementById and querySelector select elements",
+          "Event listeners run code when something happens"
+        ],
+        "code": "const button = document.getElementById(\"save\");\n\nbutton.addEventListener(\"click\", () => {\n  button.textContent = \"Saved!\";\n});"
+      }
+    ]
+  },
+  {
+    "slug": "python-programming",
+    "title": "Python Programming",
+    "description": "Start programming with Python. Cover syntax, loops, functions, and the core data types.",
+    "category": "Programming",
+    "difficulty": "Beginner",
+    "instructor": "Priya Nair",
+    "chapters": [
+      {
+        "title": "Getting Started with Python",
+        "summary": "Write and run your first program.",
+        "body": [
+          "Python is a readable, general-purpose language used for web apps, data analysis, automation, and more. Its clean syntax makes it a popular first language.",
+          "You run Python code from a file or in an interactive shell. The print function shows output, and indentation, not braces, defines blocks of code."
+        ],
+        "points": [
+          "Python uses indentation to group code",
+          "print() displays output",
+          "Comments start with #"
+        ],
+        "code": "# Your first program\nprint(\"Hello, LearnQuiz!\")"
+      },
+      {
+        "title": "Variables and Data Types",
+        "summary": "Name values and learn the core types.",
+        "body": [
+          "A variable is a name that points to a value. You create one by assigning with =, and Python works out the type for you.",
+          "Common types are int, float, str, and bool. Use type() to check a value, and functions like int() and str() to convert between types."
+        ],
+        "points": [
+          "Assign a value with = to create a variable",
+          "Core types: int, float, str, bool",
+          "type() shows the type of a value"
+        ],
+        "code": "name = \"Ava\"\nage = 21\nis_student = True\n\nprint(type(age))  # <class 'int'>"
+      },
+      {
+        "title": "Control Flow and Loops",
+        "summary": "Branch with conditions and repeat with loops.",
+        "body": [
+          "Use if, elif, and else to choose what runs. Conditions use comparison operators such as ==, !=, <, and >.",
+          "A for loop repeats code for each item in a sequence, and range() produces a sequence of numbers. A while loop repeats until its condition becomes false."
+        ],
+        "points": [
+          "if, elif, and else choose between paths",
+          "for loops walk through a sequence",
+          "range() generates numbers to loop over"
+        ],
+        "code": "for number in range(1, 4):\n    if number % 2 == 0:\n        print(number, \"is even\")\n    else:\n        print(number, \"is odd\")"
+      },
+      {
+        "title": "Functions",
+        "summary": "Package code so you can reuse it.",
+        "body": [
+          "Functions group code you want to reuse. Define one with def, list its parameters, and use return to send back a result.",
+          "Parameters can have default values, which makes them optional when you call the function."
+        ],
+        "points": [
+          "def defines a function",
+          "return sends a value back to the caller",
+          "Default values make parameters optional"
+        ],
+        "code": "def greet(name, greeting=\"Hello\"):\n    return greeting + \", \" + name + \"!\"\n\nprint(greet(\"Ava\"))\nprint(greet(\"Sam\", \"Welcome\"))"
+      },
+      {
+        "title": "Lists and Dictionaries",
+        "summary": "Store collections of values.",
+        "body": [
+          "A list is an ordered, changeable collection written with square brackets. A dictionary stores key-value pairs written with curly braces and lets you look up values by key.",
+          "You can loop over both. Lists are best when order matters, and dictionaries are best when you need to find data by name."
+        ],
+        "points": [
+          "Lists use [] and keep their order",
+          "Dictionaries use {} and store key-value pairs",
+          "append() adds an item to the end of a list"
+        ],
+        "code": "scores = [70, 85, 92]\nscores.append(100)\n\nstudent = {\"name\": \"Ava\", \"level\": 2}\nprint(student[\"name\"])"
+      }
+    ]
+  },
+  {
+    "slug": "data-structures",
+    "title": "Data Structures",
+    "description": "Understand how arrays, stacks, queues, hash tables, and trees work, and when to use each.",
+    "category": "Computer Science",
+    "difficulty": "Intermediate",
+    "instructor": "Prof. Daniel Kim",
+    "chapters": [
+      {
+        "title": "Why Data Structures Matter",
+        "summary": "Learn why organizing data changes performance.",
+        "body": [
+          "A data structure is a way of organizing data so it can be used efficiently. The right choice can make a program faster and easier to reason about.",
+          "Big-O notation describes how the work grows as the input grows. O(1) means constant time, O(n) grows with the size of the input, and O(log n) grows slowly even for large inputs."
+        ],
+        "points": [
+          "Data structures organize data for specific tasks",
+          "Big-O describes how cost grows with input size",
+          "O(1) is constant, O(log n) is slow growth, O(n) is linear"
+        ],
+        "code": "// O(1): one step, however large the array is\nconst first = items[0];\n\n// O(n): one step per item\nfor (const item of items) {\n  console.log(item);\n}"
+      },
+      {
+        "title": "Arrays and Linked Lists",
+        "summary": "Compare two ways to store ordered data.",
+        "body": [
+          "An array stores items next to each other in memory, so reading an item by index takes constant time. Inserting in the middle is slower because later items must shift.",
+          "A linked list stores each item in a node that points to the next one. Inserting after a known node is quick, but finding an item means walking the list from the start."
+        ],
+        "points": [
+          "Arrays give O(1) access by index",
+          "Linked lists make insertion cheap but searching slow",
+          "Pick based on whether you read or insert more"
+        ],
+        "code": "class Node {\n  constructor(value) {\n    this.value = value;\n    this.next = null;\n  }\n}\n\nconst head = new Node(1);\nhead.next = new Node(2);"
+      },
+      {
+        "title": "Stacks and Queues",
+        "summary": "Last in first out, and first in first out.",
+        "body": [
+          "A stack is last in, first out (LIFO). Think of a pile of plates: you add and remove from the top. Stacks power undo features and function calls.",
+          "A queue is first in, first out (FIFO), like a line at a ticket counter. Items are added at the back and removed from the front. Queues are used for scheduling and task processing."
+        ],
+        "points": [
+          "Stack = LIFO, add and remove at the top",
+          "Queue = FIFO, add at the back and remove from the front",
+          "Both are simple but useful building blocks"
+        ],
+        "code": "const stack = [];\nstack.push(\"a\");\nstack.push(\"b\");\nstack.pop(); // \"b\"\n\nconst queue = [];\nqueue.push(\"a\");\nqueue.push(\"b\");\nqueue.shift(); // \"a\""
+      },
+      {
+        "title": "Hash Tables",
+        "summary": "Look up values by key in near-constant time.",
+        "body": [
+          "A hash table stores key-value pairs. A hash function turns each key into a number, which decides where the value is stored, so lookups are fast on average.",
+          "Two keys can hash to the same spot, which is called a collision. Good hash tables handle collisions, for example by keeping a small list at each spot."
+        ],
+        "points": [
+          "Average lookup, insert, and delete are O(1)",
+          "A hash function maps a key to a storage position",
+          "Collisions are expected and must be handled"
+        ],
+        "code": "const ages = new Map();\nages.set(\"Ava\", 21);\nages.set(\"Sam\", 25);\n\nconsole.log(ages.get(\"Ava\")); // 21"
+      },
+      {
+        "title": "Trees and Traversal",
+        "summary": "Work with hierarchical data.",
+        "body": [
+          "A tree is a hierarchy of nodes. The top node is the root, and each node can have children. In a binary tree, every node has at most two children.",
+          "Traversal means visiting every node in a set order. In-order traversal visits the left subtree, then the node, then the right subtree. In a binary search tree this visits values in sorted order."
+        ],
+        "points": [
+          "A tree has a root and child nodes",
+          "A binary tree node has at most two children",
+          "In-order traversal visits left, node, right"
+        ],
+        "code": "function inOrder(node) {\n  if (node === null) return;\n  inOrder(node.left);\n  console.log(node.value);\n  inOrder(node.right);\n}"
+      }
+    ]
+  }
+]
